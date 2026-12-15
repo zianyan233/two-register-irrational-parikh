@@ -1,0 +1,11 @@
+.codex-tasks/
+.DS_Store
+__pycache__/
+*.pyc
+lean/.lake/
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+paper/*.log
+lean/update.log

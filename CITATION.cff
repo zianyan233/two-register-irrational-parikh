@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this research note or its verification artifacts, please cite this record."
+title: "An Irrational Parikh Image with Two Registers"
+type: software
+authors:
+  - name: "Lane 24 research note"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+references:
+  - type: conference-paper
+    title: "Star Complexity of Parikh Images of Languages over Infinite Alphabets"
+    authors:
+      - family-names: Danieli
+        given-names: Yoav
+    year: 2026
+    doi: 10.4230/LIPIcs.LICS.2026.35
