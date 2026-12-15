@@ -1,4 +1,4 @@
-Automaton: 301771 checks; 6 accepted in the exhaustive short-word sweep
+Automaton and grammar: 301771 checks; 6 accepted in the exhaustive short-word sweep
 Tag matching: 6792 perturbations tested against exhaustive walk search; 108 realizable
 Negative control: overlapping bands allow a perturbed edge to be re-paired
 Star moves: valid deletion and paired duplication; atom split and unpaired duplication rejected

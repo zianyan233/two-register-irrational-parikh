@@ -84,22 +84,46 @@ def image_oracle(vector):
     return rec(counts, m, None)
 
 
+def grammar(word):
+    """Membership by S, G and B' derivations, independent of the machine."""
+    # S's second register supplies the marker throughout; a first G
+    # child is legal iff its first register differs from this marker.
+    t = 0
+
+    def chain(j, a):
+        if a == t or j + 3 > len(word) or word[j] != ("M", t):
+            return False
+        # At G(a,t) the second letter of the first pair fixes b.
+        right, b = word[j + 2]
+        if right != "R" or b in (a, t):
+            return False
+        j += 1
+        # A B' derivation consists of a nonempty run of the same pair.
+        while word[j:j + 2] == (L(a), R(b)):
+            j += 2
+            if j == len(word) or chain(j, b):
+                return True
+        return False
+
+    return len(word) >= 3 and chain(0, word[1][1])
+
+
 def test_machine():
     alph = (MARK, ("M", 1), L(0), R(0), L(1), R(1), L(2), R(2))
     tested = accepted = 0
     for length in range(7):
         for candidate in product(alph, repeat=length):
             expected = direct_word_oracle(candidate)
-            assert machine(candidate) == expected, candidate
+            assert machine(candidate) == grammar(candidate) == expected, candidate
             accepted += expected
             tested += 1
     for k in range(1, 6):
         for atoms in product((1, 2, 3), repeat=k + 1):
             for exponents in ((1,) * k, tuple(range(1, k + 1))):
                 candidate = word(atoms, exponents)
-                assert machine(candidate) == all(a != b for a, b in zip(atoms, atoms[1:]))
+                assert machine(candidate) == grammar(candidate) == all(a != b for a, b in zip(atoms, atoms[1:]))
                 tested += 1
-    print(f"Automaton: {tested} checks; {accepted} accepted in the exhaustive short-word sweep")
+    print(f"Automaton and grammar: {tested} checks; {accepted} accepted in the exhaustive short-word sweep")
 
 
 def test_matching():

@@ -1,0 +1,5 @@
+'TaggedParikh.tagged_matching' depends on axioms: [propext, Quot.sound]
+'TaggedParikh.find_contributing_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedParikh.sibling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedParikh.level_marker_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaggedParikh.marked_child_saturates' depends on axioms: [propext, Quot.sound]

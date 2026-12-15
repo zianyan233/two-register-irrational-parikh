@@ -1,7 +1,0 @@
-ℹ [6370/6372] Built TaggedParikh (8.5s)
-info: TaggedParikh.lean:146:0: 'TaggedParikh.tagged_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TaggedParikh.lean:147:0: 'TaggedParikh.find_contributing_base' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TaggedParikh.lean:148:0: 'TaggedParikh.sibling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TaggedParikh.lean:149:0: 'TaggedParikh.level_marker_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: TaggedParikh.lean:150:0: 'TaggedParikh.marked_child_saturates' depends on axioms: [propext, Quot.sound]
-Build completed successfully (6372 jobs).

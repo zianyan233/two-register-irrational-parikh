@@ -3,7 +3,10 @@ module
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Ring.Nat
+import Mathlib.Tactic.Tauto
+import Mathlib.Tactic.ByContra
 
 public section
 
@@ -46,7 +49,7 @@ theorem find_contributing_base {V : Type*} [DecidableEq V]
     by_cases he : x ∈ exceptional
     · simpa [he] using hbound x hx
     · simp [he, h x hx he]
-  rw [← sum_filter, sum_const, smul_eq_mul] at hsum
+  rw [← sum_filter, sum_const, Nat.nsmul_eq_mul] at hsum
   have hc : (nodes.filter (· ∈ exceptional)).card ≤ exceptional.card :=
     card_le_card (fun x hx => (mem_filter.mp hx).2)
   exact (not_lt_of_ge (hsum.trans (Nat.mul_le_mul_right B (hc.trans hsize)))) htotal
@@ -94,8 +97,8 @@ theorem sibling_bound {J : Type*} [DecidableEq J]
           _ ≤ (sat j).max' (hg j hj) := le_max' (sat j) _ hcontra
           _ = top j := by
             have hj' : j ∈ good := hj
-            symm
-            exact dite_eq_left hj'
+            dsimp only [top]
+            rw [dif_pos hj']
         omega
       · simp [heq]
     · intro j hj k hk eq
@@ -142,9 +145,3 @@ theorem marked_child_saturates (m marker erased : ℕ)
     marker ≤ erased := by omega
 
 end TaggedParikh
-
-#print axioms TaggedParikh.tagged_matching
-#print axioms TaggedParikh.find_contributing_base
-#print axioms TaggedParikh.sibling_bound
-#print axioms TaggedParikh.level_marker_bound
-#print axioms TaggedParikh.marked_child_saturates
