@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 checks five matching, saturation and counting lemmas. The automaton, exact production rules, derivation argument and application of orbit-finite normal form are given in the paper.",
-  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review."
+  "aiDisclosure": "AI tools assisted research, writing, formalization and independent internal checks; this was not external peer review.",
+  "doi": "10.5281/zenodo.25224299",
+  "zenodoDoi": "10.5281/zenodo.25224299"
 }
